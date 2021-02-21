@@ -1,0 +1,51 @@
+### Purpose / What are Signals and Slots
+
+I believe that the Qt framework was the first to invent the concept of signals and slots. Besides both of them starting with the letter "s", what does this mean? Well, if you've worked with other languages you might know them as events. In the simplest form, the way it works is you have a signal you can attach functions to it from other objects. When you "emit" the signal, all of those functions (slots) will be automatically called for you. So for example, let's say when you click a button on an application, you want to call a function that makes the button look pressed down and pop back up, and you also want that button to actually do something. This is an example of two possible function attached to that one signal.
+
+### Requirements
+
+For any class you want to use signals and slots you will need to inherit from either `simplex::object` or `simplex::SupportsSignals`. To inherit from object you will need `#include <object.hpp>`. The benefit of inheriting from `simplex::object` is that you can pass your objects around to generic methods that are looking for a `simplex::object` type. Otherwise, you do `#include<SupportsSignals.hpp>`. Either way, this will add some boilerplate code behind the scenes to make sure that when objects go out of scope that they don't try to call non-existent instances.
+
+### Example
+
+```c++
+#include <object.hpp>
+#include <Console.hpp>
+#include <string.hpp>
+using namespace simplex; //For condense example code
+
+class MySignallingClass : public object
+{
+    public:
+    Signal<int, double> twoVarSignal;
+    Signal<> emptySignal;
+};
+
+class MySlotClass : public object
+{
+    void print()
+    {
+        Console::WriteLine("Printing....");
+    }
+
+    void print(int value1, double value2)
+    {
+        Console::WriteLine("Value 1: "+string::FromNumber(value1)+" Value2: "+string::FromNumber(value2));
+    }
+};
+
+int main()
+{
+    MySignallingClass sigInstance{};
+    MySlotClass slot1{};
+    MySlotClass slot2{};
+
+    sigInstance.twoVarSignal.connect<MySlotClass>(&MySlotClass::print, slot1);
+    sigInstance.twoVarSignal.connect<MySlotClass>(&MySlotClass::print, slot2);
+    sigInstance.emptySignal.connect<MySlotClass>(&MySlotClass::print, slot1);
+    sigInstance.emptySignal.connect<MySlotClass>(&MySlotClass::print, slot2);
+
+    sigInstance.twoVarSignal.emit(5, 2.3); // Will call print(int, double) on both linked slot classes
+    sigInstance.emptySignal.emit(); // Will call print() on both linked slot classes
+}
+```
