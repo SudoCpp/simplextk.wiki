@@ -15,12 +15,12 @@ using namespace simplex; //For condensed code
 class MySingleton : public Singleton // need to inherit from this class
 {
     //Private
-    MySingleton* instance;
+    static MySingleton* instance;
     MySingleton() : Singleton(this) //Needed to "register" this class to be deleted
     {
     }
     Public:
-    MySingleton* getInstance()
+    static MySingleton* getInstance()
     {
         if(instance == nullptr)
             instance = new MySingleton{};
@@ -33,4 +33,10 @@ class MySingleton : public Singleton // need to inherit from this class
 };
 
 MySingleton::instance = nullptr; //Reserve a spot in memory
+
+int main()
+{
+    MySingleton* grabInstance = MySingleton::getInstance();
+    return 0; //MySingleton will call destructor
+} 
 ```
