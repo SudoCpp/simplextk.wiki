@@ -1,3 +1,4 @@
+# Singleton
 ### Purpose
 
 Some people like singleton's and some people don't and this isn't the place to say if they are a good thing or not. However, there is one problem that you can run into with singleton's. They usually don't call their destructor. Now normally, this probably isn't a huge issue because any pointers that are allocated will be free'd by the OS when the program is winding down. 
