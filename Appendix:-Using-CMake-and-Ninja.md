@@ -24,12 +24,12 @@ CMake is yet another tool that has it's own "language". Using CMakeLists.txt you
 On Debian/ubuntu/Linux Mint distributions of Linux this command will get you started:
 
 Clang:
-```
+```bash
 sudo apt install build-essential clang lldb cmake ninja-build
 ```
 
 GCC:
-```
+```bash
 sudo apt install build-essential g++ gcc gdb cmake ninja-build
 ```
 
@@ -41,7 +41,7 @@ Commands in this file are NOT case-sensitive.
 
 To get started you will need these two lines:
 
-```
+```cmake
 cmake_minimum_required(VERSION 3.0.0)
 project(ProjectName VERSION 1.0.0)
 ```
@@ -52,7 +52,7 @@ I recommend using CMake version 3 and up. Your project name can be whatever you 
 
 Let's say you have a main.cpp file that says "Hello World". Your final CMakeLists.txt file would look like this:
 
-```
+```cmake
 cmake_minimum_required(VERSION 3.0.0)
 project(HelloWorld VERSION 1.0.0)
 
@@ -65,7 +65,7 @@ Let's step through this quickly. You have are creating a variable called SourceF
 
 For sake of copy and paste friendliness. Create main.cpp in your folder and here is some hello world code.
 
-```
+```c++
 #include <iostream>
 
 int main()
@@ -77,7 +77,7 @@ int main()
 Then we will make a `build` folder. So if you're using Visual Studio Code, you can use the console at the bottom or if you can open a Console/Terminal window on your machine.
 
 Not on Windows
-```
+```bash
 cd path/to/directory/not/needed/in/VSCode
 mkdir build
 cd build
@@ -86,8 +86,8 @@ ninja
 ```
 
 On Windows
-```
-cd path/to/directory/not/needed/in/VSCode
+```dos
+cd path\to\directory\not\needed\in\VSCode
 mkdir build
 cd build
 cmake.exe -G Ninja ..
@@ -103,14 +103,14 @@ If you update CMakeLists.txt you will need to run the cmake line again and then 
 After you have run these commands you will see in your build folder a program called HelloWorld (HelloWorld.exe). If you run this program from the command line you will see that it says "Hello World!". You can run this program from the console/terminal like this.
 
 Not on Windows
-```
+```bash
 cd path/to/directory/not/needed/in/VSCode
 ./HelloWorld
 ```
 
 On Windows
-```
-cd path/to/directory/not/needed/in/VSCode
+```dos
+cd path\to\directory\not\needed\in\VSCode
 ./HelloWorld.exe
 ```
 
@@ -123,7 +123,7 @@ To make this easy we will do another example. Create in your root directory a fi
 Now set your files to this:
 
 myLib.hpp
-```
+```c++
 #ifndef MYLIB_HPP
 #define MYLIB_HPP
 
@@ -133,7 +133,7 @@ void show();
 ```
 
 myLib.cpp
-```
+```c++
 #include "myLib.hpp"
 #include <iostream>
 
@@ -144,7 +144,7 @@ void show()
 ```
 
 main.cpp
-```
+```c++
 #include "myLib.hpp"
 
 int main()
@@ -154,7 +154,7 @@ int main()
 ```
 
 CMakeLists.txt
-```
+```cmake
 cmake_minimum_required(VERSION 3.0.0)
 project(HelloWorld VERSION 1.0.0)
 
@@ -170,7 +170,7 @@ target_link_libraries(${PROJECT_NAME} myLib)
 ```
 
 Console
-```
+```bash
 cd build
 cmake -G Ninja ..
 ninja
@@ -191,7 +191,7 @@ Since this is a Shared library, all the code you add will make `myLib.so` larger
 If you want to change to a Static library you just need to make these changes:
 
 CMakeLists.txt
-```
+```cmake
 cmake_minimum_required(VERSION 3.0.0)
 project(HelloWorld VERSION 1.0.0)
 
@@ -207,7 +207,7 @@ target_link_libraries(${PROJECT_NAME} myLib)
 ```
 
 Console
-```
+```bash
 cd build
 cmake -G Ninja ..
 ninja
