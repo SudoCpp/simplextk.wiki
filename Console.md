@@ -1,8 +1,8 @@
-## Purpose
+### Purpose
 
 The Console static class is a means to get information to and from the console. For C++ programmers this is aimed and replacing `std::cout` and `std::cin`.
 
-## Writing to the Console
+### Writing to the Console
 
 For the console you can either write to the standard output or to the error output. The Console class supports writing to both of these in two ways.
 
@@ -21,7 +21,7 @@ Error message
 New error with no new line needed
 ```
 
-## Getting inputs from the console
+### Getting inputs from the console
 
 There are 3 ways to get inputs from the console.
 1. Prompt
