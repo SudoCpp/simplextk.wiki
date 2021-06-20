@@ -20,7 +20,7 @@ Lastly, you'll generally see classes initialized with `{}` rather than `()`. The
 
 ```c++
 Class example1; //on stack
-Class example2(); //now allowed
+Class example2(); //not allowed incorrect initilization
 Class example3{}; //on stack
 Class* example4 = new Class(); //in free store
 Class* example5 = new Class{}; //in free store

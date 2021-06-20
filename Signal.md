@@ -2,7 +2,7 @@
 
 ### Purpose / What are Signals and Slots
 
-I believe that the Qt framework was the first to invent the concept of signals and slots. Besides both of them starting with the letter "s", what does this mean? Well, if you've worked with other languages you might know them as events. In the simplest form, the way it works is you have a signal you can attach functions to it from other objects. When you "emit" the signal, all of those functions (slots) will be automatically called for you. So for example, let's say when you click a button on an application, you want to call a function that makes the button look pressed down and pop back up, and you also want that button to actually do something. This is an example of two possible function attached to that one signal.
+I believe that the Qt framework was the first to invent the concept of signals and slots. Besides both "signal" and "slot" starting with the letter "s", what does this mean? Well, if you've worked with other languages you might know them as events. In the simplest form, the way it works is you have a signal you can attach functions to it from other objects. When you "emit" the signal, all of those functions (slots) will be automatically called for you. So for example, let's say when you click a button on an application, you want to call a function that makes the button look pressed down and pop back up, and you also want that button to actually do something. This is an example of two possible function attached to that one signal.
 
 ### Requirements
 
