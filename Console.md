@@ -28,4 +28,13 @@ There are 3 ways to get inputs from the console.
 2. Reading input with number of characters specified
 3. Reading to the end of a line
 
-Using `Console::Prompt` is a combination between using `Console::WriteLine` and `Console::ReadLine`. It will pose a question and then expect a response back. `Console::ReadLine` will wait until the user presses enter.
+Using `Console::Prompt` is a combination between using `Console::WriteLine` and `Console::ReadLine`. It will pose a question and then expect a response back. `Console::ReadLine` will wait until the user presses enter. `Console::Read` will just read in the number of characters specified ahead of time.
+
+```c++
+string mood = Console::Prompt("How are we feeling today? ");
+Console::WriteLine("User is feeling: " + mood);
+```
+```
+How are we feeling today? Happy
+User is feeling: Happy
+```
