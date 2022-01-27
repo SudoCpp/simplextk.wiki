@@ -33,9 +33,21 @@ If you want to convert a number into a string that can be done with the FromNumb
 
 ```c++
 string fromInt = string::FromNumber(5);
-string fromDouble = string::FromNumber(1.2);
+string fromDouble = string::FromNumber(1.2, 1);
 float myFloat = 1.23;
-string fromFloat = string::FromNumber(myFloat);
+string fromFloat = string::FromNumber(myFloat, 2);
+//etc.. etc..
+```
+
+### To Numbers
+
+If you want to convert a string into a number that can be done with the toNumber method.
+
+```c++
+int toInt = string{"5"}.toNumber<int>();
+double toDouble = string{"1.2"}.toNumber<double>();
+string floatString = "1.3";
+float toFloat = floatString.toNumber<float>();
 //etc.. etc..
 ```
 
