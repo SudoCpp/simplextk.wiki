@@ -214,9 +214,3 @@ ninja
 ```
 
 As you can see only one line of code has changed. `SHARED` on the `add_library` line has been changed to `STATIC`. What this means is that in your build folder you will see that you have `HelloWorld` and you also have `myLib.a` (on Windows `HelloWorld.exe` and `myLib.lib`). And as with anything statically compiled, `HelloWorld` has all the data in it. This means that `myLib.a` does not need to be on the users computer, because everything is inside `HelloWorld`. Now, this can't always be done especially if the library has a licence of LGPL.
-
-That is the basic workings of creating a library. Now let's look at adding 3rd Party Libraries.
-
-### Using someone else's library
-
-TODO
