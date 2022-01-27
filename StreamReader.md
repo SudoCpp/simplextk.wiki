@@ -2,11 +2,11 @@
 
 ### Purpose
 
-The StreamReader class is designed to serve as a base class for streams that read information. A couple of it's derrived classes are FileReader for ease of reading files and StringReader for reading strings.
+The StreamReader class is designed to serve as a base class for streams that read information. A couple of it's derived classes are FileReader for ease of reading files and StringReader for reading strings.
 
 ### Methods
 
-All derrived classes must have the following methods.
+All derived classes must have the following methods.
 
 `bool read(string& str, unsigned int numberOfCharacters)`
 

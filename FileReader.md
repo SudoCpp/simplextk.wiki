@@ -2,7 +2,7 @@
 
 ### Purpose
 
-`FileReader` is a derrived class of `StreamReader`. It implements all the required virtual methods that are needed to read a file.
+`FileReader` is a derived class of `StreamReader`. It implements all the required virtual methods that are needed to read a file.
 
 ### Instantiation
 

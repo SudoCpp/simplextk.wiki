@@ -8,11 +8,11 @@ The Exception class is a class that can be thrown with the try-catch mechanism. 
 
 Exception.hpp contains a few default types of the Exception class. The base class itself called Exception is built on top of std::exception, so it should be able to add to existing code without a lot of modification. 
 
-IndexOutOfBoundsException is a derrived class for generally used when dealing with indices. 
+IndexOutOfBoundsException is a derived class for generally used when dealing with indices. 
 
-NotImplementedException is a derrived class that can be used as a placeholder to get code to build so there isn't an "unknown reference" error while compiling. However, if the method is called, it will throw this error so that the code is self-documenting that it hasn't been completed yet.
+NotImplementedException is a derived class that can be used as a placeholder to get code to build so there isn't an "unknown reference" error while compiling. However, if the method is called, it will throw this error so that the code is self-documenting that it hasn't been completed yet.
 
-NullException is a derrived class that can be thrown when dealing with a nullptr. It is probably most useful when interfacting with a C library and the library returns a nullptr when something has gone wrong.
+NullException is a derived class that can be thrown when dealing with a nullptr. It is probably most useful when interfacting with a C library and the library returns a nullptr when something has gone wrong.
 
 ### Instanstiation
 
