@@ -63,3 +63,7 @@ From slot 'slot2' Value 1: 5 Value 2: 2.3
 From slot 'slot1' Printing....
 From slot 'slot2' Printing....
 ```
+
+### Order of Slot Calling
+
+Slots do not nessarily fire in the order that they were added. Behind the scenes the connections are stored in a std::unordered_map, and it stores data according to a hash. For our purposes, the order is "random" because it is unordered. However, we can be sure that each `slot` will be called but do not try to rely on a specific order.
