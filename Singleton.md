@@ -17,7 +17,7 @@ class MySingleton : public Singleton // need to inherit from this class
 {
     //Private
     static MySingleton* instance;
-    MySingleton() : Singleton(this) //Needed to "register" this class to be deleted
+    MySingleton()
     {
     }
     Public:
