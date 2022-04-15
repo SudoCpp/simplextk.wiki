@@ -2,7 +2,13 @@
 
 ### Purpose
 
-Arrays are built on top of the `std::vector` template. However, the Array class is designed to try and make working with arrays as easy as possible.
+Arrays are built on top of the `std::vector` template. However, the Array class is designed to try and make working with arrays as easy as possible. For creating an array of pointers, a true or false must also be passed in upon creation for determining whether you want the array to `delete` all your pointers when the Array is destructing. 
+
+### Notes on Arrays
+
+* Arrays like std::vector are not able to hold references. The Array class is built on top of std::vector, making it compatible with verctor commands if you retrieve the internal std::vector it holds.
+* When working with pointers, you can declare that you want to `delete` the pointers it holds as the Array is destructing. Notice, it will call `delete` and not `delete[]` or `free`. This should work most of the time (ie: you are using `new` to create your pointers). If you use `malloc` you will need to manually `free` the memory and you should declare that you want automatic deletion set to `false`.
+* If working with pointers, and you want it to `delete` the pointers when the Array is destructing, it will only do this with the original array. For example, if you have an Array with 3 pointers in it, and you are expecting it to destruct. If you pass that Array to a function by value (not by reference), a copy of that array will be made, when that copy goes out of scope at the end of the function, it will *not* delete the pointers in the copy of the Array.
 
 ### How to create
 
