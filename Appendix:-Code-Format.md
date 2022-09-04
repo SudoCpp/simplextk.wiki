@@ -11,8 +11,8 @@ This documentation and the code will follow different terminology from the stand
 Originally when I started to work with UEFI code I saw decorations like IN, INOUT and OUT. I thought these were kind of stupid, but after eating some humble pie. I really do like that the method signature explains what is going on without having to find documentation. Therefore, a version of these is included as well.
 
 * in - variable is going in only.
-* inout - variable is going in may be changed and is an output.
-* out - variable is an output.
+* inout - variable is going in (probably held in class instance), but may be changed.
+* out - variable is an output and may be changed.
 * nullalbe - variable is a pointer because the method needs `nullptr`.
 * ownership - ownership is being passed. `in ownership` means method is taking ownership of your pointer. `out ownership` you are receiving ownership from the method of a pointer and are expected to delete it when finished. (More on ownership below.)
 
