@@ -6,6 +6,16 @@ With this project there is a very specific style. Knowing these guidelines will 
 
 This documentation and the code will follow different terminology from the standard C++ terminology that you will see in books or online. "Member functions" will be referred to as "methods", "static member functions" therefore will be "static methods". If a function is free floating outside of a class it will still be referred to as a function. With variables this will be similar "member variables" will be called "class variables". Rather than referring to `void someMethod();` as it's definition it will be referred to as it's signature, unless it is explicitly being referred to in the header file as defining that the method exists using PIMPL. With these naming principles in mind you'll be able to understand all this documentation.
 
+### Formatting Decorations
+
+Originally when I started to work with UEFI code I saw decorations like IN, INOUT and OUT. I thought these were kind of stupid, but after eating some humble pie. I really do like that the method signature explains what is going on without having to find documentation. Therefore, a version of these is included as well.
+
+* in - variable is going in only.
+* inout - variable is going in may be changed and is an output.
+* out - variable is an output.
+* nullalbe - variable is a pointer because the method needs `nullptr`.
+* ownership - ownership is being passed. `in ownership` means method is taking ownership of your pointer. `out ownership` you are receiving ownership from the method of a pointer and are expected to delete it when finished. (More on ownership below.)
+
 ### Naming Principles
 
 UPPERCASE is all capital letters. lowercase is all lowercase letters. PascalCase is referring to starting with an uppercase letter for each word including the first word. camelCase is referring to starting with an uppercase letter for each word excluding the first word.
@@ -110,3 +120,7 @@ Class* example5 = new Class{}; //in free store
 ```
 
 In code if you run across `int someNumber;` this is generally not good because it was never initialized to anything. It is often preferred for it to say something like `int someNumber = 0;`. In the like manner, this code will shy away from having `ClassName instance;` and instead having `ClassName instance{};`; these two things mean the same thing, but the `{}` are being used to show that this memory is populated for lack of a better word.
+
+### internal
+
+This is a macro that is added and works much the same way as the `internal` keyword in C#. The method will have access from within the current project but external projects will not be able to use it. 
