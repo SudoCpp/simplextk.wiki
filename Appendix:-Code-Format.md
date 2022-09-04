@@ -15,6 +15,7 @@ Originally when I started to work with UEFI code I saw decorations like IN, INOU
 * out - variable is an output and may be changed.
 * nullalbe - variable is a pointer because the method needs `nullptr`.
 * ownership - ownership is being passed. `in ownership` means method is taking ownership of your pointer. `out ownership` you are receiving ownership from the method of a pointer and are expected to delete it when finished. (More on ownership below.)
+* slots - for a slot method to work, it has to match the parameters of it's corresponding signal. The `slots` decoration alerts you that these methods can't have their parameters changed without updating the corresponding signal.
 
 ### Naming Principles
 
