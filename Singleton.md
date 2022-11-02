@@ -10,7 +10,7 @@ I personally ran into an issue when I was using a singleton for something it pro
 Well, the easiest way to show this is just an example:
 
 ```c++
-#include <Singleton.hpp>
+#include <simplextk.hpp>
 using namespace simplex; //For condensed code
 
 class MySingleton : public Singleton // need to inherit from this class
