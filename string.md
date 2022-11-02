@@ -70,6 +70,21 @@ else
 }
 ```
 
+`[]` can be used to get a `char` out of a string.
+
+```c++
+string first = "Hello";
+
+if (first[0] == 'H')
+{
+    //What we expect
+}
+else
+{
+   //Shouldn't be here
+}
+```
+
 ### Changing Case
 
 Need all upper or lower case? Not an issue.
@@ -80,3 +95,28 @@ string upperCase = myStr.toUpper(); //result "MAKE ME UPPER CASE"
 string lowerCase = upperCase.toLower(); result "make me upper case"
 ```
 
+### Trimming
+
+Sometimes strings may contain whitespace and it needs to be eliminated. Here are some examples of trimming.
+
+```c++
+string before = "    Before";
+string after = "After    ";
+string both = "   Both   ";
+
+string trimmed = before.trimBeginning(); //trimmed is now "Before"
+trimmed = after.trimEnd(); //trimmed is now "After"
+trimmed = both.trim(); //trimmed is now "Both"
+```
+
+### To other types
+
+If a string needs to be converted to a `char*` or a `std::string` there are methods for that.
+
+```c++
+string simplexString = "Value";
+
+char* cString = simplexString.toCString();
+std::string stdString = simplexString.toStdSTring();
+
+```
