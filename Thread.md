@@ -119,8 +119,8 @@ int main()
     Thread<> redAccelerate(&Car::accelerate, redCar);
     Thread<> redStop(&Car::stop, redCar);
     Car blueCar{};
-    Thread<> redAccelerate(&Car::accelerate, blueCar);
-    Thread<> redStop(&Car::stop, blueCar);
+    Thread<> blueAccelerate(&Car::accelerate, blueCar);
+    Thread<> blueStop(&Car::stop, blueCar);
 
     redAccelerate.start(); //Both will run at same time (different instances/cars)
     blueAccelerate.start();
