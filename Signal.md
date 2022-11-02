@@ -11,10 +11,8 @@ For any class you want to use signals and slots you will need to inherit from ei
 ### Example
 
 ```c++
-#include <object.hpp>
-#include <Console.hpp>
-#include <string.hpp>
-using namespace simplex; //For condense example code
+#include <simplextk.hpp>
+using namespace simplex; //For condensed code
 
 class MySignallingClass : public object
 {
