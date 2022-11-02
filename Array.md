@@ -15,9 +15,8 @@ Arrays are built on top of the `std::vector` template. However, the Array class 
 Arrays can be created multiple ways. Here are some examples using the type `string`:
 
 ```c++
-#include <Array.hpp>
-#include <string.hpp>
-using namespace simplex; //For easier reading
+#include <simplextk.hpp>
+using namespace simplex; //For condensed code
 
 Array<string> emptyToStart{};
 //Example initialization using const chars
@@ -36,6 +35,16 @@ Array<string> fromNativeCharArray{2, nativeCharArray};
 //From a native array
 string nativeArray[2];
 Array<string> fromNativeArray{2, nativeArray};
+```
+
+Arrays will work slightly different if the type they are holding is a pointer. While creating you will need to denote whether the Array should take ownership or the pointers it contains or not. If an Array ownership is set to true, when the Array is destructing it will automatically `delete` the contained pointers. 
+
+```c++
+#include <simplextk.hpp>
+using namespace simplex; //For condensed code
+
+//By denoting true, we are indicating that contents should be deleted
+Array<string*> cotainsPointers{true};
 ```
 
 ### Accessing Data
@@ -119,6 +128,18 @@ array.removeAt(0);
 ```
 [0] = "value2"
 ```
+
+If your Array contains pointers, you will need to also include whether or not to delete the pointer.
+
+```c++
+string* myString = new string{"Test Value"};
+Array<string* > array{true};
+//Example 1, remove and delete
+array.removeAt(0, true);
+//Example 2, remove but don't delete (deleting must be manually done now.)
+array.removeAt(0, false);
+```
+
 
 ### Arranging Data
 
