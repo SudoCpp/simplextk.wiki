@@ -87,7 +87,7 @@ The first setting is `multiThreadedProgram`. When this is true threads will be c
 
 The second settings is `maximumNumberConcurrentThreads`. This will create something simliar to thread pool. If you set this variable to `0`, it will be unlimited for the number of threads. If you set it to any other number, it will only allow that many threads to run at a time and the threads will be queued with a first-in first-out order.
 
-The third setting is `oneThreadPerClassInstance`. This feature may be helpful to prevent race conditions. Let's say you have a class called `Car` with two methods, `accelerate` and `stop`. Let's create two instances of this class one called `redCar` and one called `blueCar`. We want the `redCar` and the `blueCar` to be able to run in parallel using threads, but we don't want a car to `accelerate` and `stop` at the same time. If this setting is set to true. Only 1 thread for `redCar` will run at a time and only 1 thread for `blueCar` will run at a time. It is almost like the instance has it's own thread.
+The third setting is `oneThreadPerClassInstance`. This feature may be helpful to prevent race conditions. Let's say you have a class called `Car` with two methods, `accelerate` and `stop`. Let's create two instances of this class one called `redCar` and one called `blueCar`. We want the `redCar` and the `blueCar` to be able to run in parallel using threads, but we don't want a car to `accelerate` and `stop` at the same time. If this setting is set to true. Only 1 thread for `redCar` will run at a time and only 1 thread for `blueCar` will run at a time. It is almost like the instance has it's own thread. (Example is below.)
 
 The fourth setting is simliar to the last one and is called `globalFunctionsInOneInstance`. Sometimes global functions may work with global variables and you don't want them running all at the same time. This treats global functions as if they are an instance to a "global class". However, most people avoid global variables and global functions don't require limitations, then this can be set to false.
 
@@ -109,7 +109,7 @@ int main()
     ThreadManagerSettings settings{};
     settings.multiThreadedProgram = true; //defaults to true
     settings.maximumNumberConcurrentThreads = 0; //defaults to 0
-    //Showing example from above, setting thsi to true
+    //Showing example from above, setting this to true
     settings.oneThreadPerClassInstance = true; //defaults to false
     settings.globalFunctionsInOneInstance = false; //defaults to false
 
