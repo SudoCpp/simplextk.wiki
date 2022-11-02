@@ -15,8 +15,8 @@ Here is an example of inserting data into the database. (SQL may vary slightly d
 Examples will use the `Database` class as if it were a concrete class, but in real life, it is abstract and this can not be done. You will need to use an extension that creates a true concrete class.
 
 ```c++
-#include <Database.hpp>
-using namespace simplex; //Easier example reading
+#include <simplextk.hpp>
+using namespace simplex; //For condensed code
 
 int main()
 {
@@ -46,9 +46,8 @@ DataTable named result
 The other way to use the database is with prepared statements. Example will do simliar to the above.
 
 ```c++
-#include <Database.hpp>
-#include <SmartRef.hpp>
-using namespace simplex; //Easier example reading
+#include <simplextk.hpp>
+using namespace simplex; //For condensed code
 
 int main()
 {
