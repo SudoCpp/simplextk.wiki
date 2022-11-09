@@ -23,8 +23,8 @@ int main()
     table.addRow(2, "The Hunger Games", "Suzanne Collins", 2008);
 
     Console::WriteLine("Table row:0 cell:1: " + table[0][1].getValue<string>());
-    Console::WriteLine("Table row:1 cell:2: " + table[1][2].getValue<string>());
-    Console::WriteLine("Table row:1 cell:3: " + table[1][3].getValue<string>()); //Get number as string
+    Console::WriteLine("Table row:1 cell:2: " + table.getRow(1).getCell(2).getValue<string>());
+    Console::WriteLine("Table row:1 cell:3: " + table[1]["Year"].getValue<string>()); //Get number as string
     Console::WriteLine("Years Apart: " + string::FromNumber(table[1][3].getValue<int>() - table[0][3].getValue<int>())); //Get value as numbers and work with them.
 
     return 0;
