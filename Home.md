@@ -6,4 +6,4 @@ Originally, I was not a fan of C# and Java, but there is one thing nice about th
 
 As a side project I decide it would be interesting to make some helper classes. Now I know that Boost exists, but I wanted the challenge to try it out for myself. This is the ongoing result.
 
-Let's get started and look at a Hello World example! [Hello World Example!](HelloWorld.md)
+Let's get started and look at a Hello World example! [Hello World Example!](HelloWorld)
